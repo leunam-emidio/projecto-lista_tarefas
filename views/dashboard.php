@@ -38,6 +38,7 @@
     <meta name="viewport" content="width=di, initial-scale=1.0">
     <title>Lista de Tarefas</title>
     <link rel="stylesheet" href="../src/styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
@@ -45,44 +46,51 @@
 
         <form action="./dashboard.php?action=store" autocomplete="on" method="POST" class="tarefa-form">
             <input type="text" name="description" placeholder="Digite a tarefa" required>
-            <button type="submit" class="form-botao"><img src="../src/imgs/plus-solid.png" alt="plus" style="width: 15px;"></button>
+            <button type="submit" class="form-botao" title="Adicionar Tarefa">
+                <i class="fas fa-plus"></i>
+            </button>
         </form>
 
         <div class="tarefas">
             <?php foreach($tarefas as $tarefa): ?>
                 <div class="tarefa">
-                    <input 
-                        type="checkbox" 
-                        name="progresso" 
-                        class="progresso <?= $tarefa['completed'] ? 'feito': '' ?>"
-                        data-tarefa-id="<?= $tarefa['id']?>"
-                        <?= $tarefa['completed'] ? 'checked': '' ?>    
-                    >
+                    <div class="progresso">
+                        <i class="<?= $tarefa['completed'] ? 'fas fa-check-circle' : 'far fa-circle' ?>" 
+                           data-tarefa-id="<?= $tarefa['id'] ?>"></i>
+                    </div>
+                    
                     <p class="tarefa-titulo">
                         <?= $tarefa['description'] ?>    
                     </p>
+
                     <div class="acao-tarefa">
-                        <a class="botao-editar" class="acao-botao">
-                            <img src="../src/imgs/pen-to-square-solid.png" alt="pen" style="width: 20px;">
+                        <a class="acao-botao botao-editar" title="Editar">
+                            <i class="fas fa-edit"></i>
                         </a>
                     
-                        <a href="dashboard.php?action=delete&id=<?= $tarefa['id']?>" class="botao-eliminar acao-botao">
-                            <img src="../src/imgs/trash-solid.png" alt="trash" style="width: 20px;">
+                        <a href="dashboard.php?action=delete&id=<?= $tarefa['id']?>" class="acao-botao botao-excluir" title="Excluir">
+                            <i class="fas fa-trash"></i>
                         </a>
                     </div>
-                    <div>
-                        <form action="dashboard.php?action=update" class="tarefa-form editar-form oculto">
-                            <input type="text" class="oculto" name="id" value="<?= $tarefa['id']?>">
-                            <input type="text" name="description" placeholder="Editar a tarefa" value="<?= $tarefa['description']?>" required>
-                            <button type="submit" class="form-botao confimacao-botao"><img src="../src/imgs/check-solid.png" alt="plus" style="width: 15px;"></button>
-                        </form>
-                    </div>
+
+                    <form action="dashboard.php?action=update" class="tarefa-form editar-form oculto">
+                        <input type="hidden" name="id" value="<?= $tarefa['id']?>">
+                        <input type="text" name="description" placeholder="Editar a tarefa" value="<?= $tarefa['description']?>" required>
+                        <button type="submit" class="form-botao confimacao-botao">
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </form>
                 </div>
             <?php endforeach ?>
         </div>
+
+        <div class="logout-container">
+            <a href="../index.php?action=logout" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </a>
+        </div>
     </div>
 
-    <a href="../index.php?action=logout">Sair</a>
     <script src="../src/js/script.js"></script>
 </body>
 </html>

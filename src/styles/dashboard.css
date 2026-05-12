@@ -180,3 +180,28 @@ body {
         padding: 20px;
     }
 }
+
+/* Estilo para o Botão de Sair */
+.logout-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.logout-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background-color: var(--danger-color);
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 6px var(--shadow-light);
+}
+
+.logout-link:hover {
+    background-color: #e04050;
+    transform: translateY(-2px);
+}
