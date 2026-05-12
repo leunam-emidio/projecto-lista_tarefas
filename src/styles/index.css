@@ -1,0 +1,134 @@
+/*
+        paleta de cores
+    vermelha: #F21D2F
+    vermelho descarregado: #F94768
+    lilás: #843E71
+    rosa: #BF52A2
+
+    preta: #343D42
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #f9476844, #BF52A2, #f9476844);
+}
+
+.header-title {
+  padding: 15px 0 12px;
+  text-align: center;
+}
+
+.header-title h1 {
+  color: white;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.header-title p {
+  color: #fce4ec;
+  margin-top: 10px;
+}
+
+#container{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 800px;
+
+    width: 1100px;
+    margin: 10px auto;
+    background: white;
+    border-radius: 20px;
+    padding: 25px 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+}
+
+.menu .btn {
+  background: #8e3a6e;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+}
+
+.menu .btn:hover {
+    background-color: #fce4ec;
+    color: #8e3a6e;
+    border: 1px solid #8e3a6e;
+    transition: all .3s;
+}
+
+.hero {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 60px;
+}
+
+.hero-text h2 {
+  font-size: 40px;
+  color: #8e3a6e;
+}
+
+.hero-text #destaque {
+  font-size: 40px;
+  font-weight: bolder;
+  margin: 15px 0;
+  color: #343D42;
+}
+
+.hero-text p {
+  margin: 15px 0;
+  color: #555;
+}
+
+.hero-text button {
+  background: #8e3a6e;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hero-text button:hover {
+    background-color: #fce4ec;
+    color: #8e3a6e;
+    border: 1px solid #8e3a6e;
+    transition: all .3s;
+}
+
+.hero-image img {
+  max-width: 300px;
+  border-radius: 50%;
+}
+

@@ -1,15 +1,29 @@
 <?php
-
+    
     require_once __DIR__ . '/../config/conn.php';
     require_once __DIR__ . '/../models/user.php';
 
+
 class AuthController {
+
+    private $conn;
+
+    public function __construct($conn) {
+        $this->conn = $conn;
+    }
+
+    public function getAllusers() {
+
+        global $conn;
+
+        return User::getallusers($conn);
+    }
 
     public function login() {
         $email = $_POST['email'];
         $password = $_POST['password'];
-
-        $user = User::findByEmail($pdo, $email);
+    
+        $user = User::findByEmail($this->conn, $email);
 
         if ($user && password_verify($password, $user['password'])) {
 
@@ -27,9 +41,9 @@ class AuthController {
         $email = $_POST['email'];
         $password = $_POST['password'];
 
-        User::create($pdo, $name, $email, $password);
+        User::create($this->conn, $name, $email, $password);
 
-        header("Location: index.php");
+        header("Location: dashboard.php");
     }
 
     public function dashboard() {
@@ -39,9 +53,10 @@ class AuthController {
         }
 
         if ($_SESSION['role'] === 'admin') {
-            include "../views/admin.php";
+            header("Location: views/admin.php");   
         } else {
-            include "../views/dashboard.php";
+            #include __DIR__ . '/../views/dashboard.php';
+            header("Location: views/dashboard.php");
         }
     }
 

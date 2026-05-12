@@ -1,0 +1,182 @@
+/* Importação das variáveis de cores do padrão admin */
+:root {
+    --primary-color: #667eea; /* Azul-púrpura */
+    --secondary-color: #764ba2; /* Púrpura mais escuro */
+    --accent-color: #43e97b; /* Verde para sucesso */
+    --danger-color: #f5576c; /* Vermelho para perigo */
+    --warning-color: #f093fb; /* Rosa para aviso */
+    --text-dark: #333;
+    --text-light: #fff;
+    --bg-light: #f4f7f6; /* Fundo claro */
+    --bg-dark: #ffffff; /* Fundo de cards/seções */
+    --border-color: #e0e0e0;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container {
+    background-color: var(--bg-dark);
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px var(--shadow-medium);
+}
+
+.container h1 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tarefa-form {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+}
+
+.tarefa-form input {
+    flex-grow: 1;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+    font-size: 16px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarefa-form input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.tarefa-form .form-botao {
+    background-color: var(--accent-color);
+    border: none;
+    color: var(--text-dark);
+    font-size: 20px;
+    border-radius: 8px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.tarefa-form .form-botao:hover {
+    background-color: #38f9d7;
+    transform: translateY(-2px);
+}
+
+.tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 450px;
+    overflow: auto;
+    margin-top: 25px;
+    padding-right: 5px;
+}
+
+/* Barra de rolagem personalizada para a lista de tarefas */
+.tarefas::-webkit-scrollbar {
+    width: 6px;
+}
+.tarefas::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.tarefas::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.tarefa {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow-light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarefa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--shadow-medium);
+}
+
+.tarefa .progresso {
+    margin-right: 15px;
+    color: var(--accent-color);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.tarefa .tarefa-titulo {
+    font-size: 16px;
+    color: var(--text-dark);
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.tarefa .acao-tarefa {
+    display: flex;
+    gap: 12px;
+}
+
+.acao-botao {
+    font-size: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.acao-botao:hover {
+    transform: scale(1.1);
+}
+
+.acao-botao.botao-editar:hover {
+    color: var(--primary-color);
+}
+
+.acao-botao.botao-excluir:hover {
+    color: var(--danger-color);
+}
+
+.oculto {
+    display: none;
+}
+
+@media screen and (max-width: 600px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+}

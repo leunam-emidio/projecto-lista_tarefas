@@ -1,23 +1,32 @@
 <?php
-
+    
 class User {
 
-    public static function findByEmail($pdo, $email) {
-        $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+    public static function findByEmail($conn, $email) {
+        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
         $stmt->bindValue(1, $email);
         $stmt->execute();
-        return $stmt->get_result()->fetch_assoc();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public static function create($pdo, $name, $email, $password) {
+    public static function create($conn, $name, $email, $password) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
 
-        $stmt = $pdo->prepare(
-            "INSERT INTO users (nome, email, password) VALUES (?, ?, ?)"
+        $stmt = $conn->prepare(
+            "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
         );
 
-        $stmt->bind_param("sss", $name, $email, $hash);
+        $stmt->bindValue(1, $name);
+        $stmt->bindValue(2, $email);
+        $stmt->bindValue(3, $hash);
+
         $stmt->execute();
+    }
+
+    public static function getallusers($conn) {
+        $stmt = $conn->prepare("SELECT * FROM users");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
 ?>

@@ -1,0 +1,136 @@
+@charset "UTF-8";
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Import color variables from admin.css */
+:root {
+    --primary-color: #667eea; /* Azul-púrpura */
+    --secondary-color: #764ba2; /* Púrpura mais escuro */
+    --accent-color: #43e97b; /* Verde para sucesso */
+    --danger-color: #f5576c; /* Vermelho para perigo */
+    --warning-color: #f093fb; /* Rosa para aviso */
+    --text-dark: #333;
+    --text-light: #fff;
+    --bg-light: #f4f7f6; /* Fundo claro */
+    --bg-dark: #ffffff; /* Fundo de cards/seções */
+    --border-color: #e0e0e0;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* Auth Container (Login/Register Card) */
+.auth-container {
+    background-color: var(--bg-dark);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px var(--shadow-medium);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-container h1 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.auth-container p {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden; /* Ensures inner elements respect border-radius */
+}
+
+.form-group label {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 12px 15px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-group input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--text-dark);
+    background-color: var(--bg-dark);
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: var(--text-dark); /* Changed to dark for better contrast with green */
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #38f9d7; /* Lighter accent */
+    transform: translateY(-2px);
+}
+
+.auth-link {
+    display: block;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #777;
+}
+
+.auth-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.auth-link a:hover {
+    color: var(--secondary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    .auth-container h1 {
+        font-size: 24px;
+    }
+}

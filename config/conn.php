@@ -1,15 +1,20 @@
 <?php
-    session_start();
 
-    $hostname = 'localhost';
-    $database = 'lista_tarefas';
-    $port= 3307;
-    $username = 'emidio';
-    $pass = '123456';
+    session_start();
+    require_once __DIR__ . '/../vendor/autoload.php';
+    
+
+    $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
+    $dotenv->load();
+    
 
     try{
-        $pdo = new PDO("mysql:host=$hostname;port=$port;dbname=$database", $username, $pass);
+        $conn = new PDO(
+        "mysql:host=".$_ENV['DB_host'].";dbname=".$_ENV['DB_name'],
+        $_ENV['DB_user'],
+        $_ENV['DB_pass']);
+
     }catch(PDOException $e){
-            echo "Erro: ".$e->getMessage();
+        echo "Erro: ".$e->getMessage();
     }
 ?>
