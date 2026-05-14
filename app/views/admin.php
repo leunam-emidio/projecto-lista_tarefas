@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../models/tasks.php';
 require_once __DIR__ . '/../models/user.php';
-require_once __DIR__ . '/../config/conn.php';
+require_once __DIR__ . '/../../config/conn.php';
 require_once __DIR__ . '/../controllers/authcontroller.php';
 require_once __DIR__ . '/../controllers/taskscontroller.php';
 
@@ -28,7 +28,7 @@ $tarefasPendentes = $totalTarefas - $tarefasCompletas;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Admin - Lista de Tarefas</title>
-    <link rel="stylesheet" href="../src/styles/admin.css">
+    <link rel="stylesheet" href="../../css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -58,7 +58,7 @@ $tarefasPendentes = $totalTarefas - $tarefasCompletas;
                 </a>
             </nav>
             <div class="sidebar-footer">
-                <a href="../index.php?action=logout" class="logout-btn">
+                <a href="../../index.php?action=logout" class="logout-btn">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Sair</span>
                 </a>
@@ -298,6 +298,6 @@ $tarefasPendentes = $totalTarefas - $tarefasCompletas;
         </main>
     </div>
 
-    <script src="src/js/admin.js"></script>
+    <script src="../../js/admin.js"></script>
 </body>
 </html>

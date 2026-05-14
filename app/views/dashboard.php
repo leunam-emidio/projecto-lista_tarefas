@@ -1,6 +1,6 @@
 <?php
     
-    require_once __DIR__ . '/../config/conn.php';
+    require_once __DIR__ . '/../../config/conn.php';
     require_once __DIR__ . '/../controllers/taskscontroller.php';
                     
     $controller = new TaskController();
@@ -37,7 +37,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=di, initial-scale=1.0">
     <title>Lista de Tarefas</title>
-    <link rel="stylesheet" href="../src/styles/dashboard.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -85,12 +85,12 @@
         </div>
 
         <div class="logout-container">
-            <a href="../index.php?action=logout" class="logout-link">
+            <a href="../../index.php?action=logout" class="logout-link">
                 <i class="fas fa-sign-out-alt"></i> Sair
             </a>
         </div>
     </div>
 
-    <script src="../src/js/script.js"></script>
+    <script src="../../js/script.js"></script>
 </body>
 </html>

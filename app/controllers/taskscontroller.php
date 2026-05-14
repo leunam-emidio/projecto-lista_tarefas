@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../config/conn.php';
+require_once __DIR__ . '/../../config/conn.php';
 require_once __DIR__ . '/../models/tasks.php';
 
 class TaskController {
@@ -27,7 +27,7 @@ class TaskController {
 
         } else {
 
-            header('Location: ../dashboard.php');
+            header('Location: ../views/dashboard.php');
             exit;
         }
     }
@@ -87,7 +87,7 @@ class TaskController {
 
             Task::updateDescription($conn, $id, $descricao);
 
-            header('Location: ../dashboard.php');
+            header('Location: ../views/dashboard.php');
             exit;
 
         } else {

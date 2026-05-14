@@ -1,7 +1,9 @@
 <?php
 
     require_once __DIR__ . '/config/conn.php';
-    require_once __DIR__ . '/controllers/authcontroller.php';
+    require_once __DIR__ . '/app/controllers/authcontroller.php';
+
+    global $conn;
 
     $controller = new AuthController($conn);
 
@@ -25,10 +27,6 @@
             $controller->logout();
             break;
 
-        case 'registerView':
-            include "../views/register.php";
-            break;
-
     }
 
 ?><!DOCTYPE html>
@@ -38,7 +36,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Master - Sua Lista de Tarefas</title>
     <link rel="shortcut icon" href="imgs/logo.svg" type="image/x-icon">
-    <link rel="stylesheet" href="src/styles/index.css">
+    <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -56,8 +54,8 @@
           </div>
 
           <ul class="menu">
-            <li><a href="views/login.php">Login</a></li>
-            <li><a href="views/register.php" class="btn">Register</a></li>
+            <li><a href="app/views/login.php">Login</a></li>
+            <li><a href="app/views/register.php" class="btn">Register</a></li>
           </ul>
         </nav>
         </header>
@@ -69,7 +67,7 @@
               <h2>Bem-vindo!</h2>
               <p id="destaque">A maneira mais simples de organizar sua rotina.</p>
               <p>Gerencie suas tarefas diárias com eficiência e estilo em uma interface moderna e intuitiva.</p>
-              <button><a href="views/register.php">Começar Agora</a></button>
+              <button><a href="app/views/register.php">Começar Agora</a></button>
           </div>
           <div class="hero-image">
             <i class="fas fa-tasks"></i>

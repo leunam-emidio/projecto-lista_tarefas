@@ -1,6 +1,6 @@
 <?php
     
-    require_once __DIR__ . '/../config/conn.php';
+    require_once __DIR__ . '/../../config/conn.php';
     require_once __DIR__ . '/../models/user.php';
 
 
@@ -43,7 +43,7 @@ class AuthController {
 
         User::create($this->conn, $name, $email, $password);
 
-        header("Location: views/dashboard.php");
+        header("Location: app/views/dashboard.php");
     }
 
     public function dashboard() {
@@ -53,7 +53,7 @@ class AuthController {
         }
 
         if ($_SESSION['role'] === 'admin') {
-            header("Location: views/admin.php");   
+            header("Location: app/views/admin.php");   
         } else {
             #include __DIR__ . '/../views/dashboard.php';
             header("Location: views/dashboard.php");

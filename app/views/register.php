@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - Task Manager</title>
-    <link rel="stylesheet" href="../src/styles/register.css">
+    <link rel="stylesheet" href="../../css//register.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
         <h1>Criar Conta</h1>
         <p>Junte-se a nós e comece a organizar suas tarefas!</p>
 
-        <form action="../index.php?action=register" method="POST">
+        <form action="../../index.php?action=register" method="POST">
             <div class="form-group">
                 <label for="name"><i class="fas fa-user"></i></label>
                 <input type="text" id="name" name="name" placeholder="Seu nome completo" required>
