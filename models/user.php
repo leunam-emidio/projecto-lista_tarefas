@@ -10,6 +10,13 @@ class User {
     }
 
     public static function create($conn, $name, $email, $password) {
+        $check = self::findByEmail($conn, $email);
+
+        if ($check) {
+            header("Location: views/register.php?error=Email já registrado");
+            exit;
+        }
+
         $hash = password_hash($password, PASSWORD_DEFAULT);
 
         $stmt = $conn->prepare(

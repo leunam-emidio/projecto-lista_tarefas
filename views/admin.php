@@ -58,7 +58,7 @@ $tarefasPendentes = $totalTarefas - $tarefasCompletas;
                 </a>
             </nav>
             <div class="sidebar-footer">
-                <a href="index.php?action=logout" class="logout-btn">
+                <a href="../index.php?action=logout" class="logout-btn">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Sair</span>
                 </a>

@@ -36,9 +36,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To Do List</title>
+    <title>Task Master - Sua Lista de Tarefas</title>
     <link rel="shortcut icon" href="imgs/logo.svg" type="image/x-icon">
     <link rel="stylesheet" href="src/styles/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="header-title">
@@ -51,12 +52,8 @@
         <!-- NAVBAR (logo + menu) -->
         <nav class="navbar">
           <div class="logo">
-            <img src="#" alt="Logo">
+            <i class="fas fa-check-double"></i> TaskMaster
           </div>
-          <ul class="menu">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-          </ul>
 
           <ul class="menu">
             <li><a href="views/login.php">Login</a></li>
@@ -69,13 +66,13 @@
         <main>
         <section class="hero">
           <div class="hero-text">
-              <h2>Be welcome</h2>
-              <p id="destaque">A simple way to manage your tasks</p>
-              <p></p>
-              <button><a href="views/register.php">Register Now</a></button>
+              <h2>Bem-vindo!</h2>
+              <p id="destaque">A maneira mais simples de organizar sua rotina.</p>
+              <p>Gerencie suas tarefas diárias com eficiência e estilo em uma interface moderna e intuitiva.</p>
+              <button><a href="views/register.php">Começar Agora</a></button>
           </div>
           <div class="hero-image">
-            <img src="#">
+            <i class="fas fa-tasks"></i>
           </div>
         </section>
         </main>

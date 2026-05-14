@@ -35,5 +35,16 @@
             Já tem uma conta? <a href="login.php">Faça login aqui</a>
         </p>
     </div>
+    <?php
+        if (isset($_GET['error'])) {
+            echo "
+            <script>
+                alert('Cadastro realizado com sucesso!');
+                window.location.href = 'register.php';
+            </script>
+            ";
+        }
+        
+    ?>
 </body>
 </html>

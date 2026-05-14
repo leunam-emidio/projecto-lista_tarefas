@@ -43,7 +43,7 @@ class AuthController {
 
         User::create($this->conn, $name, $email, $password);
 
-        header("Location: dashboard.php");
+        header("Location: views/dashboard.php");
     }
 
     public function dashboard() {
